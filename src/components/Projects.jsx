@@ -64,6 +64,63 @@ const Projects = ({ darkMode }) => {
             image: '../wpunand.webp',
             liveLink: 'https://dti.unand.ac.id/',
             githubLink: 'https://dti.unand.ac.id/'
+        },
+        {
+            title: 'SmartFarm IoT Greenhouse & Blockchain Mobile App',
+            description: 'A mobile application for monitoring greenhouse IoT sensors in real time, recording crop and farm development immutably on the blockchain, and featuring an integrated AI chatbot assistant.',
+            technologies: ['Mobile App', 'IoT', 'Blockchain', 'AI Chatbot'],
+            image: '../smartfarm_mobile.webp',
+            liveLink: 'https://smartfarm.electratech.id'
+        },
+        {
+            title: 'InsightPoll News & Opinion Portal Web',
+            description: 'A modern web landing page integrated with a news and opinion portal, enabling users to publish, read, and engage with opinion articles in one centralized platform.',
+            technologies: ['Web Platform', 'News Portal', 'Opinion Publishing'],
+            image: '../insightpoll.webp',
+            liveLink: 'https://insightpoll.id'
+        },
+        {
+            title: 'Indramayu Mango Digital Cooperative & Export Traceability Web',
+            description: 'A web platform built to digitalize the Indramayu mango cooperative, featuring orchard recording and blockchain-based traceability for export-grade mango products.',
+            technologies: ['Web Platform', 'Blockchain', 'Supply Chain Traceability'],
+            image: '../koperasidigital_web.webp',
+            liveLink: 'https://mangga.electratech.id',
+            githubLink: 'https://mangga.electratech.id'
+        },
+        {
+            title: 'iCare Digital Cooperative & Mango Blockchain Traceability App',
+            description: 'A digital cooperative mobile application for mango farmers that tracks end-to-end mango traceability from upstream to downstream using blockchain while digitizing cooperative operations.',
+            technologies: ['Mobile App', 'Blockchain', 'Traceability', 'Digital Cooperative'],
+            image: '../mobile_icare.webp',
+            liveLink: 'https://mangga.electratech.id',
+            githubLink: 'https://mangga.electratech.id'
+        },
+        {
+            title: 'Mandala Centralized Talent Allocation Platform',
+            description: 'A centralized web platform for outsourcing companies to manage and monitor talent allocation across client projects efficiently.',
+            technologies: ['Web Platform', 'Talent Management', 'Resource Allocation'],
+            image: '../mandala_web.webp',
+            liveLink: 'https://demo-rsc-mngmnt.tujuhsembilan.com/'
+        },
+        {
+            title: 'Mandala Mobile Project Allocation Companion App',
+            description: 'A companion mobile application connected to Mandala Web that notifies and updates talents whenever they are allocated to a company project.',
+            technologies: ['Mobile App', 'Project Allocation', 'Real-Time Sync'],
+            image: '../mandalamobile.webp',
+            liveLink: 'https://demo-rsc-mngmnt.tujuhsembilan.com/'
+        },
+        {
+            title: 'Padepokan 79 Employee Time Tracking Mobile App',
+            description: 'An employee time-tracking mobile application developed for Padepokan Tujuh Sembilan to record daily working hours and maintain accurate employee work history.',
+            technologies: ['Mobile App', 'Time Tracking', 'Work History'],
+            image: '../mobileclockify.webp'
+        },
+        {
+            title: 'NextTalent Centralized End-to-End Recruitment Platform',
+            description: 'A centralized recruitment web platform for Padepokan Tujuh Sembilan covering administration, AI interviews, HR interviews, technical assessments, commitment letters, background checking, and final onboarding.',
+            technologies: ['Web Platform', 'Recruitment', 'AI Interview', 'Assessment'],
+            image: '../nexttalent.webp',
+            liveLink: 'https://next-talent.tujuhsembilan.com/'
         }
     ];
 
@@ -180,7 +237,7 @@ const Projects = ({ darkMode }) => {
                                 key={index}
                                 initial={{ opacity: 0, y: 50 }}
                                 whileInView={{ opacity: 1, y: 0 }}
-                                transition={{ duration: 0.8, delay: index * 0.2 }}
+                                transition={{ duration: 0.6, delay: (index % 3) * 0.15 }}
                                 className={`rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 ${darkMode ? 'bg-gray-800' : 'bg-white'} group`}
                             >
                                 <div className="relative overflow-hidden">
@@ -222,13 +279,15 @@ const Projects = ({ darkMode }) => {
                                             <Layers size={16} />
                                             <span>View Details</span>
                                         </button>
-                                        <a
-                                            href={project.githubLink}
-                                            className={`flex items-center justify-center sm:justify-start space-x-2 px-4 py-2 rounded-lg font-medium transition-all duration-500 text-sm ${darkMode ? 'text-gray-300 hover:text-white hover:bg-gray-700' : 'text-gray-700 hover:text-gray-900 hover:bg-gray-100'}`}
-                                        >
-                                            <Github size={16} />
-                                            <span>Code</span>
-                                        </a>
+                                        {project.githubLink && (
+                                            <a
+                                                href={project.githubLink}
+                                                className={`flex items-center justify-center sm:justify-start space-x-2 px-4 py-2 rounded-lg font-medium transition-all duration-500 text-sm ${darkMode ? 'text-gray-300 hover:text-white hover:bg-gray-700' : 'text-gray-700 hover:text-gray-900 hover:bg-gray-100'}`}
+                                            >
+                                                <Github size={16} />
+                                                <span>Code</span>
+                                            </a>
+                                        )}
                                     </div>
                                 </div>
                             </motion.div>
@@ -243,7 +302,7 @@ const Projects = ({ darkMode }) => {
                                 key={index}
                                 initial={{ opacity: 0, y: 50 }}
                                 whileInView={{ opacity: 1, y: 0 }}
-                                transition={{ duration: 0.8, delay: index * 0.2 }}
+                                transition={{ duration: 0.6, delay: (index % 3) * 0.15 }}
                                 className={`rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-500 ${darkMode ? 'bg-gray-800 hover:bg-gray-700 border-gray-700' : 'bg-white hover:bg-gray-50 border-gray-100'} group border`}
                             >
                                 <div className="relative overflow-hidden">
@@ -343,22 +402,30 @@ const Projects = ({ darkMode }) => {
                                     </div>
                                 )}
 
-                                {selectedItem.liveLink && selectedItem.githubLink && (
+                                {(selectedItem.liveLink || selectedItem.githubLink) && (
                                     <div className="flex flex-col sm:flex-row gap-4">
-                                        <a
-                                            href={selectedItem.liveLink}
-                                            className={`flex items-center justify-center space-x-2 px-6 py-3 rounded-lg font-medium transition-all duration-500 text-sm ${darkMode ? 'text-orange-400 hover:text-orange-300' : 'text-purple-600 hover:text-purple-700'}`}
-                                        >
-                                            <ExternalLink size={18} />
-                                            <span>Live Demo</span>
-                                        </a>
-                                        <a
-                                            href={selectedItem.githubLink}
-                                            className={`flex items-center justify-center space-x-2 px-6 py-3 rounded-lg font-medium transition-all duration-500 text-sm ${darkMode ? 'text-gray-300 hover:text-white hover:bg-gray-700' : 'text-gray-700 hover:text-gray-900 hover:bg-gray-100'}`}
-                                        >
-                                            <Github size={18} />
-                                            <span>View Code</span>
-                                        </a>
+                                        {selectedItem.liveLink && (
+                                            <a
+                                                href={selectedItem.liveLink}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className={`flex items-center justify-center space-x-2 px-6 py-3 rounded-lg font-medium transition-all duration-500 text-sm ${darkMode ? 'text-orange-400 hover:text-orange-300' : 'text-purple-600 hover:text-purple-700'}`}
+                                            >
+                                                <ExternalLink size={18} />
+                                                <span>Live Demo</span>
+                                            </a>
+                                        )}
+                                        {selectedItem.githubLink && (
+                                            <a
+                                                href={selectedItem.githubLink}
+                                                target="_blank"
+                                                rel="noopener noreferrer"
+                                                className={`flex items-center justify-center space-x-2 px-6 py-3 rounded-lg font-medium transition-all duration-500 text-sm ${darkMode ? 'text-gray-300 hover:text-white hover:bg-gray-700' : 'text-gray-700 hover:text-gray-900 hover:bg-gray-100'}`}
+                                            >
+                                                <Github size={18} />
+                                                <span>View Code</span>
+                                            </a>
+                                        )}
                                     </div>
                                 )}
 
